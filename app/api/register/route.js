@@ -19,7 +19,7 @@ export async function POST(request) {
     const body = await request.json();
 
     const result = await handleRegister(body);
-
+    console.log('Register API POST request received');
     return NextResponse.json(
       { success: true, data: result },
       { status: 200 }
@@ -33,5 +33,6 @@ export async function POST(request) {
 }
 
 export async function GET() {
+  console.log('Register Get API GET request received');
   return NextResponse.json({ message: 'Register API is running' });
 }
